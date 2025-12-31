@@ -1,9 +1,9 @@
 package com.karan.demo.dto;
 
 
+import com.karan.demo.enums.Role;
 import com.karan.demo.model.Address;
 import com.karan.demo.model.Profile;
-import com.karan.demo.model.Role;
 import lombok.Getter;
 import lombok.Setter;
 

@@ -1,5 +1,6 @@
 package com.karan.demo.model;
 
+import com.karan.demo.enums.Role;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -28,11 +29,11 @@ public class User {
     @OneToOne(cascade = CascadeType.ALL)
     @JoinColumn(name = "profile_id", nullable = false)
     private Profile profile;
-    @ManyToMany(cascade = CascadeType.ALL)  // Avoid cascading delete on roles
-    @JoinTable(
-            name = "user_role",
-            joinColumns = @JoinColumn(name = "User_id"),
-            inverseJoinColumns = @JoinColumn(name = "role_id")
+    @ElementCollection(fetch = FetchType.EAGER)
+    @Enumerated(EnumType.STRING)
+    @CollectionTable(
+            name = "User_roles",
+            joinColumns = @JoinColumn(name = "user_id")
     )
     private List<Role> roles;
 }
